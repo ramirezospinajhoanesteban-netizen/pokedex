@@ -1,0 +1,85 @@
+/* 🎮 Animación encendido GameBoy */
+@keyframes screenOn {
+    0% {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scaleY(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleY(1);
+    }
+}
+
+/* 👾 Aparición pixelada */
+@keyframes pixelFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* 🖥 Pantalla GameBoy */
+.gameboy-container {
+    min-height: 100vh;
+    background: #0f380f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: monospace;
+}
+
+.gameboy-screen {
+    background-color: #9bbc0f;
+    padding: 25px;
+    border-radius: 10px;
+    width: 380px;
+    border: 8px solid #306230;
+    box-shadow: 0 0 30px #306230 inset;
+    position: relative;
+    overflow: hidden;
+    animation: screenOn 0.6s ease-out;
+}
+
+/* 📺 Scanlines retro */
+.scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.08),
+            rgba(0, 0, 0, 0.08) 2px,
+            transparent 2px,
+            transparent 4px);
+    pointer-events: none;
+}
+
+/* 👾 Sprite pixelado */
+.pixel-appear {
+    animation: pixelFade 1s steps(5);
+    image-rendering: pixelated;
+}
+
+/* 🎮 Botones retro */
+.gb-button {
+    background: #306230;
+    color: #9bbc0f;
+    border: none;
+    padding: 6px 12px;
+    font-family: monospace;
+    cursor: pointer;
+}
+
+.gb-input {
+    background: #8bac0f;
+    border: 2px solid #306230;
+    padding: 6px;
+    font-family: monospace;
+}
